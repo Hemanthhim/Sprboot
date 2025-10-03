@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Record</title>
+    <style>
+    /* Reset & font */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      width: 400px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: border 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border: 1px solid #667eea;
+      outline: none;
+      box-shadow: 0 0 5px rgba(102, 126, 234, 0.6);
+    }
+
+    .rating-group {
+      margin-bottom: 20px;
+    }
+
+    .rating-group label {
+      margin-right: 10px;
+      font-weight: normal;
+    }
+
+    input[type="radio"] {
+      margin: 0 5px;
+      accent-color: #667eea;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #5a67d8, #6b46c1);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+    <div align="center">
+        <h1>Add Record</h1>
+        <form action="/insert" method="post">
+        <label>Movie Name: </label>
+            <input type="text" name="name" placeholder="Enter Movie Name"><br><br>
+           <label>Description</label>
+            <input type="text" name="description" placeholder="Enter Movie Description"><br><br>
+            <label>Image </label>
+            <input type="text" name="imageLink" placeholder="Enter Movie Image Link"><br><br>
+            <label>Trailer link</label>
+            <input type="text" name="trailerLink" placeholder="Enter Movie Trailer Link"><br><br>
+            <label>Genre</label>
+            <input type="text" name="genre" placeholder="Enter Movie Genre"><br><br>
+            <label>Rating</label>
+            Rating: <input type="radio" name="rating" value="1">1
+            <input type="radio" name="rating" value="2">2
+            <input type="radio" name="rating" value="3">3
+            <input type="radio" name="rating" value="4">4
+            <input type="radio" name="rating" value="5">5
+            <br><br>
+            <button>Add</button>
+        </form>
+    </div>
+</body>
+</html>
